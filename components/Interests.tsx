@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import SectionWrapper from './ui/SectionWrapper'
 import NowPlaying from './ui/NowPlaying'
-import CutProgress from './ui/CutProgress'
 import Sparkline from './ui/Sparkline'
 import TeamCard, { type TeamResult } from './ui/TeamCard'
 
@@ -179,9 +178,6 @@ export default function Interests() {
             never actually been to one. Still waiting on that sixth ring too.
           </p>
         </TeamCard>
-
-        {/* Gym / cut progress */}
-        <CutProgress />
 
       </div>
     </SectionWrapper>

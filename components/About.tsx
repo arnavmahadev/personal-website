@@ -39,10 +39,8 @@ export default function About() {
             Away from the keyboard, I&apos;m usually doing something active or yapping with my friends
             about nothing in particular. I&apos;ve played soccer since I was 4 and still jump into pickup
             and intramural games whenever I can, and I&apos;ve been a Barça fan for just as long, for
-            better or worse. I lift regularly and I&apos;m on a cut right now, which I track a little
-            too publicly in the{' '}
-            <a href="#interests" className={linkClass}>hobbies section</a>. When I&apos;m not doing any
-            of that, I&apos;m probably playing video games with the same friends, or planning the next{' '}
+            better or worse. I also lift regularly. When I&apos;m not doing any of that, I&apos;m probably
+            playing video games with the same friends, or planning the next{' '}
             <a href="#adventures" className={linkClass}>trip</a>. The most recent big one was summiting
             Kilimanjaro.
           </p>
