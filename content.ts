@@ -124,9 +124,9 @@ export const EXPERIENCE = [
     period: 'Aug 2026 - Present',
     location: 'Santa Clara, CA',
     bullets: [
-      'Root-caused silent data loss in the Flask/PostgreSQL endpoint behind every platform table, which capped paginated downloads at 500 rows, and redesigned keyset pagination with primary-key tiebreakers and cursor-safe projection to guarantee complete, deterministic results.',
-      'Shipped the fix across Python and React/TypeScript repos, expanding semantic search from 3 to 10 PitchBook financial fields, backed by a 38-test suite run against the endpoint\'s real generated SQL to verify gap-free pagination across 1,200+ rows.',
-      'Building the EIR Pipeline feature end to end: a new table and Alembic migration, CRUD endpoints with role-based permissions enforced in the backend (Admins across all verticals, Vertical Leads scoped to their own), and a Projects board row with edit controls limited to authorized users.',
+      'Tracked down silent data loss in the Flask/PostgreSQL endpoint behind every table on the platform, which capped paginated downloads at 500 rows, and redesigned its keyset pagination with primary-key tiebreakers and cursor-safe column selection so every download comes back complete and in a stable order.',
+      'Shipped the fix across the Python backend and React/TypeScript frontend with a 38-test suite that runs against the endpoint\'s actual generated SQL and confirms no rows go missing across 1,200+ rows. The same release expanded semantic search from 3 to 10 PitchBook financial fields.',
+      'Building the EIR Pipeline feature end to end: a new table and Alembic migration, CRUD endpoints with role-based permissions enforced in the backend (Admins get every vertical, Vertical Leads only their own), and a Projects board row that only authorized users can edit.',
     ],
   },
   {
