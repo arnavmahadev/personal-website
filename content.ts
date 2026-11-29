@@ -399,6 +399,8 @@ export const VISITED_LOCATIONS: { id: string; label: string; coordinates: [numbe
   { id: 'santabarbara',    label: 'Santa Barbara',            coordinates: [-119.70, 34.42] },
   { id: 'mojave',          label: 'Mojave National Preserve', coordinates: [-115.51, 35.05] },
   { id: 'joshuatree',      label: 'Joshua Tree National Park', coordinates: [-115.90, 33.88] },
+  { id: 'tamalpais',       label: 'Mt. Tamalpais',            coordinates: [-122.60, 37.92] },
+  { id: 'baldy',           label: 'Mt. Baldy, New Mexico',    coordinates: [-105.21, 36.63] },
 ]
 
 // ─── Continent lookup for the adventure stats strip ──────────────────────────
