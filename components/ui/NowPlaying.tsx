@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
+import { SOCIALS } from '@/content'
 
 function MarqueeText({ text, className }: { text: string; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -171,7 +173,7 @@ function TrackPanel({ track }: { track: Track | null }) {
           href={track.songUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-row items-center gap-3 group min-w-0 w-fit mx-auto"
+          className="relative z-10 flex flex-row items-center gap-3 group min-w-0 w-fit mx-auto"
         >
           {track.albumArt && (
             <Image
@@ -245,13 +247,20 @@ export default function NowPlaying() {
   return (
     <div className="relative rounded-xl bg-card border border-border overflow-hidden h-full flex flex-col">
       <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[#1DB954]" />
-      <div className="px-4 py-4 flex-1 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-8">
+      {/* The top half links to the Spotify profile. The song keeps its own link, raised above it. */}
+      <div className="group/profile relative px-4 py-4 flex-1 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-8">
         {/* Mobile-only title */}
-        <p className="sm:hidden text-sm font-mono text-muted-foreground uppercase tracking-widest">Spotify</p>
+        <p className="sm:hidden flex items-center gap-1 text-sm font-mono text-muted-foreground uppercase tracking-widest group-hover/profile:text-foreground transition-colors">
+          Spotify
+          <ArrowUpRight size={14} aria-hidden />
+        </p>
 
         {/* Music taste blurb (with desktop title pinned to top, and room left under it like the Valorant card) */}
         <div className="sm:flex-1 sm:self-stretch sm:relative flex flex-col sm:justify-center sm:pt-8">
-          <p className="hidden sm:block absolute top-0 left-0 text-sm font-mono text-muted-foreground uppercase tracking-widest">Spotify</p>
+          <p className="hidden sm:flex items-center gap-1 absolute top-0 left-0 text-sm font-mono text-muted-foreground uppercase tracking-widest group-hover/profile:text-foreground transition-colors">
+            Spotify
+            <ArrowUpRight size={14} aria-hidden className="opacity-0 group-hover/profile:opacity-100 transition-opacity" />
+          </p>
           <p className="text-base text-foreground/80 leading-relaxed">
             The best way I can describe my music taste is &ldquo;I like what I like.&rdquo;
           </p>
@@ -263,6 +272,14 @@ export default function NowPlaying() {
 
         {/* Track info */}
         <TrackPanel track={track} />
+
+        <a
+          href={SOCIALS.spotify}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Arnav's Spotify profile"
+          className="absolute inset-0 rounded-t-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        />
       </div>
 
       {slides.length > 0 && <StatSlides slides={slides} />}
