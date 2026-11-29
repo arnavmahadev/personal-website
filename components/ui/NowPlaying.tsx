@@ -249,8 +249,8 @@ export default function NowPlaying() {
         {/* Mobile-only title */}
         <p className="sm:hidden text-sm font-mono text-muted-foreground uppercase tracking-widest">Spotify</p>
 
-        {/* Music taste blurb (with desktop title pinned to top) */}
-        <div className="sm:flex-1 sm:self-stretch sm:relative flex flex-col sm:justify-center">
+        {/* Music taste blurb (with desktop title pinned to top, and room left under it like the Valorant card) */}
+        <div className="sm:flex-1 sm:self-stretch sm:relative flex flex-col sm:justify-center sm:pt-8">
           <p className="hidden sm:block absolute top-0 left-0 text-sm font-mono text-muted-foreground uppercase tracking-widest">Spotify</p>
           <p className="text-base text-foreground/80 leading-relaxed">
             The best way I can describe my music taste is &ldquo;I like what I like.&rdquo;

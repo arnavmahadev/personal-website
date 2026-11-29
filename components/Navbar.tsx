@@ -7,6 +7,9 @@ import { Github, Linkedin, Mail, Menu, X, Sun, Moon } from 'lucide-react'
 import { RESUME_URL, SOCIALS } from '@/content'
 
 
+// The browser bar on phones takes the page background, so it changes with the theme.
+const THEME_COLORS = { dark: '#0b1522', light: '#f7f2e6' }
+
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
@@ -60,6 +63,7 @@ export default function Navbar() {
       setIsDark(next)
       document.documentElement.classList.toggle('dark', next)
       localStorage.setItem('theme', next ? 'dark' : 'light')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? THEME_COLORS.dark : THEME_COLORS.light)
     }
 
     // Where the browser supports it, the new theme spreads out in a circle from the button.
@@ -107,13 +111,22 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200
+                className={`relative text-sm font-medium transition-colors duration-200
                   ${activeSection === link.href.slice(1)
                     ? 'text-foreground'
                     : 'text-muted-foreground hover:text-foreground'
                   }`}
               >
                 {link.label}
+                {/* One underline that slides from link to link as the section changes */}
+                {activeSection === link.href.slice(1) && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    aria-hidden
+                    className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-primary"
+                    transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
               </a>
             ))}
           </div>

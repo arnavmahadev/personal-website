@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Fraunces, Newsreader, IBM_Plex_Mono } from 'next/font/google'
+import MotionProvider from '@/components/MotionProvider'
 import './globals.css'
 
 // To change the site's type, swap the fonts here; the rest of the site only sees the three variables.
@@ -49,13 +50,19 @@ export default function RootLayout({
       <head>
         {/* Prevent flash of wrong theme */}
         <meta name="format-detection" content="telephone=no, address=no, email=no" />
+        {/* Colours the browser bar on phones. The script below and the theme toggle keep it in step. */}
+        <meta name="theme-color" content="#0b1522" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}})()`,
+            __html: `(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='light'){d.classList.remove('dark');document.querySelector('meta[name=theme-color]').setAttribute('content','#f7f2e6')}else{d.classList.add('dark')}}catch(e){}})()`,
           }}
         />
       </head>
-      <body className="bg-background text-foreground antialiased">{children}<Analytics /><SpeedInsights /></body>
+      <body className="bg-background text-foreground antialiased">
+        <MotionProvider>{children}</MotionProvider>
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   )
 }

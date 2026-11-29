@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import SectionWrapper from './ui/SectionWrapper'
+import Lightbox from './ui/Lightbox'
 import { ADVENTURES, VISITED_LOCATIONS as VISITED, CONTINENTS, DEFAULT_COUNTRY, type Adventure } from '@/content'
 import dynamic from 'next/dynamic'
 
@@ -131,6 +132,8 @@ function PastTrip({ past, openSignal }: { past: Adventure; openSignal: number })
   const gridRef = useRef<HTMLDivElement>(null)
   const photos = past.photos ?? []
   const hasPhotos = photos.length > 0
+  // Which photo is open full screen, if any.
+  const [viewing, setViewing] = useState<number | null>(null)
 
   const header = (
     <div className="px-4 py-4 flex items-center justify-between gap-4">
@@ -184,19 +187,35 @@ function PastTrip({ past, openSignal }: { past: Adventure; openSignal: number })
           style={{ maxHeight: open ? gridRef.current?.scrollHeight ?? 9999 : 0 }}
         >
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2 pt-2">
-            {photos.map((photo) => (
-              <div key={photo.src} className="aspect-square overflow-hidden rounded-lg shadow-md">
+            {photos.map((photo, i) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setViewing(i)}
+                aria-label={`Open photo ${i + 1} of ${photos.length} from ${past.label}`}
+                className="group/photo aspect-square overflow-hidden rounded-lg shadow-md cursor-zoom-in"
+              >
                 <Image
                   src={photo.src}
                   alt=""
                   width={400}
                   height={400}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover/photo:scale-105"
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
+      )}
+
+      {hasPhotos && (
+        <Lightbox
+          photos={photos}
+          index={viewing}
+          title={past.label}
+          onClose={() => setViewing(null)}
+          onStep={(delta) => setViewing((v) => (v === null ? v : (v + delta + photos.length) % photos.length))}
+        />
       )}
     </div>
   )

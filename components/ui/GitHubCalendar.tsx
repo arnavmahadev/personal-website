@@ -7,12 +7,12 @@ interface Day {
   count: number
 }
 
-// CSS variables are already full oklch(...) values, so use var() directly
+// CSS variables are already full color values, so use var() directly
 const PALETTE = [
   'var(--muted)',
-  'color-mix(in oklch, var(--muted-foreground) 50%, transparent)',
+  'color-mix(in srgb, var(--muted-foreground) 50%, transparent)',
   'var(--muted-foreground)',
-  'color-mix(in oklch, var(--foreground) 60%, transparent)',
+  'color-mix(in srgb, var(--foreground) 60%, transparent)',
   'var(--foreground)',
 ]
 

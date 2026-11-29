@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { Download } from 'lucide-react'
 import Image from 'next/image'
 import { RESUME_URL } from '@/content'
+import CircuitPulses from './ui/CircuitPulses'
 
 
 const container = {
@@ -30,6 +31,14 @@ export default function Hero() {
   const backdropOpacity = useTransform(scrollY, (v) =>
     typeof window === 'undefined' ? 1 : Math.max(0, 1 - v / (window.innerHeight * 0.85))
   )
+  // The sparks fade out over the first stretch of scrolling, well before the About section
+  // rises into their part of the screen, and stop once they're out of sight.
+  const sparksFadeBy = () => window.innerHeight * 0.12
+  const sparksOpacity = useTransform(scrollY, (v) =>
+    typeof window === 'undefined' ? 1 : Math.max(0, 1 - v / sparksFadeBy())
+  )
+  const [sparksPaused, setSparksPaused] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (v) => setSparksPaused(v > sparksFadeBy()))
 
   return (
     <section className="relative h-screen sm:min-h-screen flex items-start sm:items-center pt-16">
@@ -38,6 +47,7 @@ export default function Hero() {
         <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="backdrop absolute inset-0 w-full h-full">
           <use href="/circuit.svg#c" />
         </svg>
+        <CircuitPulses paused={sparksPaused} opacity={sparksOpacity} />
         {/* Thins the lines out behind the text */}
         <div className="backdrop-clearing absolute inset-0" />
       </motion.div>
