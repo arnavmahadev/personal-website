@@ -1,6 +1,8 @@
 import SectionWrapper from './ui/SectionWrapper'
 import SectionHeading from './ui/SectionHeading'
 import GitHubCalendar from './ui/GitHubCalendar'
+import { ArrowUpRight } from 'lucide-react'
+import { SOCIALS } from '@/content'
 
 const linkClass =
   'text-foreground underline decoration-border underline-offset-4 hover:decoration-primary transition-colors'
@@ -46,10 +48,20 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mt-6 p-5 rounded-xl bg-card border border-border">
-          <p className="text-base font-mono text-muted-foreground uppercase tracking-widest mb-4">GitHub Activity</p>
+        {/* The whole card links to GitHub. Wrapping it (rather than an overlay) keeps the cell tooltips working. */}
+        <a
+          href={SOCIALS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Arnav's GitHub profile"
+          className="group/github block mt-6 p-5 rounded-xl bg-card border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <p className="flex items-center gap-1 text-base font-mono text-muted-foreground uppercase tracking-widest mb-4 group-hover/github:text-foreground transition-colors">
+            GitHub Activity
+            <ArrowUpRight size={16} aria-hidden className="sm:opacity-0 sm:group-hover/github:opacity-100 transition-opacity" />
+          </p>
           <GitHubCalendar />
-        </div>
+        </a>
       </div>
     </SectionWrapper>
   )
