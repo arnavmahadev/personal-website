@@ -15,6 +15,10 @@ const REFRESH_TTL = 60 * 60 * 24 // only re-hit the upstream API once a day
 const RETRY_TTL = 60 * 30 // after a failed refresh, back off for 30 min before retrying
 const HISTORY_TTL = 60 * 60 * 24 * 365
 const HISTORY_DAYS = 30
+const UPSTREAM_TIMEOUT_MS = 5000 // the rank API can hang instead of failing, so give up and serve cache
+
+// Next 14 caches GET fetches by default even with force-dynamic, which froze the Redis
+// reads and swallowed the "writes" (Upstash's /set is a GET). Every Redis call opts out.
 
 interface ValorantRank {
   rank: string
@@ -32,6 +36,7 @@ async function redisGet(key: string): Promise<string | null> {
   const url = `${process.env.UPSTASH_REDIS_REST_URL}/get/${key}`
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}` },
+    cache: 'no-store',
   })
   const data = await res.json()
   return data.result ?? null
@@ -41,6 +46,7 @@ async function redisSet(key: string, value: string, ttl: number) {
   const url = `${process.env.UPSTASH_REDIS_REST_URL}/set/${key}/${encodeURIComponent(value)}?EX=${ttl}`
   await fetch(url, {
     headers: { Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}` },
+    cache: 'no-store',
   })
 }
 
@@ -48,7 +54,10 @@ async function redisSet(key: string, value: string, ttl: number) {
 // or the response can't be parsed into a rank.
 async function fetchRank(): Promise<(ValorantRank & { rating: number | null }) | null> {
   const [mmrRes, tiersRes] = await Promise.all([
-    fetch(`https://api.kyroskoh.xyz/valorant/v1/mmr/${REGION}/${NAME}/${TAG}`),
+    fetch(`https://api.kyroskoh.xyz/valorant/v1/mmr/${REGION}/${NAME}/${TAG}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    }),
     fetch('https://valorant-api.com/v1/competitivetiers', { next: { revalidate: 86400 } }),
   ])
 
